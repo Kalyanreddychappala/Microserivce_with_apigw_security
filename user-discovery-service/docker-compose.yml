@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  apigw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: user-discovery
+    container_name: discovery-service
+    ports:
+      - "8761:8761"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://host.docker.internal:8761/eureka

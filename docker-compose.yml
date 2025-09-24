@@ -1,0 +1,99 @@
+version: "3.8"
+
+services:
+  discovery-service:
+    build:
+      context: ./user-discovery-service/
+    image: discovery-service
+    container_name: discovery-service
+    ports:
+      - "8761:8761"
+    networks:
+      - cloudnetwork
+
+  user-registration:
+    build:
+      context: ./user-registration/
+    image: user-registration
+    container_name: user-registration
+    ports:
+      - "9090:9090"
+    networks:
+      - cloudnetwork
+    depends_on:
+      - discovery-service
+
+  user-update:
+    build:
+      context: ./user-update/
+    image: user-update
+    container_name: user-update
+    ports:
+      - "9091:9091"
+    networks:
+      - cloudnetwork
+    depends_on:
+      - discovery-service
+
+  user-read-single-record:
+    build:
+      context: ./user-read-single-record/
+    image: user-read-single-record
+    container_name: user-read-single-record
+    ports:
+      - "9092:9092"
+    networks:
+      - cloudnetwork
+    depends_on:
+      - discovery-service
+
+  user-read-all-records:
+    build:
+      context: ./user-read-all-records/
+    image: user-read-all-records
+    container_name: user-read-all-records
+    ports:
+      - "9093:9093"
+    networks:
+      - cloudnetwork
+    depends_on:
+      - discovery-service
+
+  user-delete:
+    build:
+      context: ./user-delete/
+    image: user-delete
+    container_name: user-delete
+    ports:
+      - "9094:9094"
+    networks:
+      - cloudnetwork
+    depends_on:
+      - discovery-service
+
+  user-login:
+    build:
+      context: ./user-login/
+    image: user-login
+    container_name: user-login
+    ports:
+      - "9095:9095"
+    networks:
+      - cloudnetwork
+    depends_on:
+      - discovery-service
+
+  apigw:
+    build:
+      context: ./user-apigw/
+    image: user-apigw
+    container_name: user-apigw
+    ports:
+      - "8080:8080"
+    networks:
+      - cloudnetwork
+    depends_on:
+      - discovery-service
+
+networks:
+  cloudnetwork:

@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  apigw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: user-update
+    container_name: user-update
+    ports:
+      - "9091:9091"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://host.docker.internal:8761/eureka
